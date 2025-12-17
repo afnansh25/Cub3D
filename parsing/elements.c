@@ -6,7 +6,7 @@
 /*   By: maabdulr <maabdulr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 19:31:26 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/17 14:47:00 by maabdulr         ###   ########.fr       */
+/*   Updated: 2025/12/17 17:33:33 by maabdulr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,9 @@ int parse_elements(int fd, t_parse *parser)
         free(line);
         line = get_next_line(fd);
     }
+    /* If EOF reached without a non-element line, ensure all elements exist */
+    if (!all_elements_present(&parser->el))
+        return (free_textures(parser));
     return (0);
 }
 
