@@ -6,7 +6,7 @@
 /*   By: maabdulr <maabdulr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 19:33:26 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/17 17:27:49 by maabdulr         ###   ########.fr       */
+/*   Updated: 2025/12/17 18:27:52 by maabdulr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,11 +134,10 @@ int process_line(char *line, t_parse *parser)
         if (line[i] == 'N' || line[i] == 'S' || line[i] == 'W' ||
             line[i] == 'E' || line[i] == 'F' || line[i] == 'C')
             return (error_msg("Invalid element definition"));
-        /* Not an element line: signal end of elements section */
         return (2);
     }
     if (process_element(type, &parser->el))
-        return (error_msg("Error processing element"));
+        return (1);
     if (type == EL_NO)
     {
         value = line + i + 3;
