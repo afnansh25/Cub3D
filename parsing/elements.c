@@ -71,6 +71,8 @@ int parse_elements(int fd, t_parse *parser)
         if (ret == 1)
         {
             free(line);
+            while ((line = get_next_line(fd)))
+                free(line);
             return (free_textures(parser));
         }
         if (ret == 2)
