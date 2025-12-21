@@ -3,113 +3,103 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: maabdulr <maabdulr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ashaheen <ashaheen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/05 14:10:31 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/02/06 18:35:13 by maabdulr         ###   ########.fr       */
+/*   Created: 2025/02/07 15:34:58 by codespace         #+#    #+#             */
+/*   Updated: 2025/02/11 16:14:51 by ashaheen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-char	*read_and_store(int fd, char *rem)
+char	*ft_read_to_buffer(int fd, char *buffer, char *leftover)
 {
-	char	*buffer;
-	char	*temp;
-	int		readed;
+	char	*old_leftovers;
+	int		read_bytes;
 
-	buffer = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	if (!buffer)
+	if (!leftover)
 		return (NULL);
-	readed = 1;
-	while (readed > 0 && !ft_strchr(rem, '\n'))
+	read_bytes = 1;
+	while (!(ft_strchr(leftover, '\n') && read_bytes > 0))
 	{
-		readed = read(fd, buffer, BUFFER_SIZE);
-		if (readed < 0)
+		read_bytes = read(fd, buffer, BUFFER_SIZE);
+		if (read_bytes == -1)
 		{
-			free(buffer);
-			free(rem);
+			free (leftover);
 			return (NULL);
 		}
-		buffer[readed] = '\0';
-		temp = ft_strjoin(rem, buffer);
-		if (!temp)
-			return (free(buffer), NULL);
-		rem = temp;
+		else if (read_bytes == 0)
+			break ;
+		buffer[read_bytes] = '\0';
+		old_leftovers = leftover;
+		leftover = ft_strjoin(leftover, buffer);
+		free (old_leftovers);
+		if (!leftover)
+			return (NULL);
 	}
-	free(buffer);
-	return (rem);
+	return (leftover);
 }
 
-char	*extract_line(char *rem)
+char	*ft_extract_line(char *leftover)
 {
-	char	*new;
 	char	*line;
-	int		len;
-	int		i;
+	size_t	i;
 
-	if (!rem)
-		return (NULL);
-	new = ft_strchr(rem, '\n');
-	if (!new)
-		return (ft_strdup(rem));
-	len = (new - rem) + 1;
-	line = (char *)malloc(sizeof(char) * (len + 1));
-	if (!line)
+	if (!leftover || !*leftover)
 		return (NULL);
 	i = 0;
-	while (i < len)
-	{
-		line[i] = rem[i];
+	while (leftover[i] != '\n' && leftover[i])
 		i++;
-	}
-	line[len] = '\0';
+	if (leftover[i] == '\n')
+		i++;
+	line = ft_substr(leftover, 0, i);
 	return (line);
 }
 
-char	*update_rem(char *rem)
+char	*ft_update_line(char *leftover)
 {
-	char	*new;
-	char	*new_rem;
+	char	*new_leftover;
+	size_t	i;
 
-	if (!rem)
+	i = 0;
+	if (!leftover)
 		return (NULL);
-	new = ft_strchr(rem, '\n');
-	if (!new)
-	{
-		free(rem);
-		return (NULL);
-	}
-	if (*(new + 1) == '\0')
-	{
-		free(rem);
-		return (NULL);
-	}
-	new_rem = ft_strdup(new + 1);
-	if (!new_rem)
-	{
-		free(rem);
-		return (NULL);
-	}
-	free(rem);
-	return (new_rem);
+	while (leftover[i] != '\n' && leftover[i])
+		i++;
+	if (leftover[i] == '\n' && leftover[i])
+		i++;
+	new_leftover = ft_strdup(leftover + i);
+	free (leftover);
+	return (new_leftover);
+}
+
+char	*ft_free_leftover(char **leftover)
+{
+	free(*leftover);
+	*leftover = NULL;
+	return (NULL);
 }
 
 char	*get_next_line(int fd)
 {
-	static char	*rem[OPEN_MAX];
+	static char	*leftover[OPEN_MAX];
 	char		*line;
+	char		*buffer;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || BUFFER_SIZE > INT_MAX)
+	if (fd < 0 ||fd >= OPEN_MAX ||BUFFER_SIZE <= 0 || BUFFER_SIZE >= INT_MAX)
 		return (NULL);
-	rem[fd] = read_and_store(fd, rem[fd]);
-	if (!rem[fd] || *rem[fd] == '\0')
-	{
-		free(rem[fd]);
-		rem[fd] = NULL;
+	if (!leftover[fd])
+		leftover[fd] = ft_strdup("");
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+		return (ft_free_leftover(&leftover[fd]));
+	leftover[fd] = ft_read_to_buffer(fd, buffer, leftover[fd]);
+	free(buffer);
+	if (!leftover[fd])
 		return (NULL);
-	}
-	line = extract_line(rem[fd]);
-	rem[fd] = update_rem(rem[fd]);
+	line = ft_extract_line(leftover[fd]);
+	leftover[fd] = ft_update_line(leftover[fd]);
+	if (!line || (leftover[fd] && !*leftover[fd]))
+		ft_free_leftover(&leftover[fd]);
 	return (line);
 }
