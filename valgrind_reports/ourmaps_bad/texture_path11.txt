@@ -1,0 +1,33 @@
+==82231== Memcheck, a memory error detector
+==82231== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==82231== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==82231== Command: ./cub3D ourmaps/bad/texture_path11.cub
+==82231== 
+Error
+Invalid element definition
+==82231== 
+==82231== FILE DESCRIPTORS: 8 open (3 std) at exit.
+==82231== Open file descriptor 25: /dev/pts/ptmx
+==82231==    <inherited from parent>
+==82231== 
+==82231== Open file descriptor 24: /home/codespace/.vscode-remote/data/logs/20251221T192921/ptyhost.log
+==82231==    <inherited from parent>
+==82231== 
+==82231== Open file descriptor 23: /home/codespace/.vscode-remote/data/logs/20251221T192921/remoteTelemetry.log
+==82231==    <inherited from parent>
+==82231== 
+==82231== Open file descriptor 22: /home/codespace/.vscode-remote/data/logs/20251221T192921/remoteagent.log
+==82231==    <inherited from parent>
+==82231== 
+==82231== Open file descriptor 6: /dev/null
+==82231==    <inherited from parent>
+==82231== 
+==82231== 
+==82231== HEAP SUMMARY:
+==82231==     in use at exit: 0 bytes in 0 blocks
+==82231==   total heap usage: 117 allocs, 117 frees, 7,636 bytes allocated
+==82231== 
+==82231== All heap blocks were freed -- no leaks are possible
+==82231== 
+==82231== For lists of detected and suppressed errors, rerun with: -s
+==82231== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

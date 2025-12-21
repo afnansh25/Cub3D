@@ -77,6 +77,8 @@ int store_map(int fd, t_parse *parser)
     if (!line)
     {
         free(parser->map.map);
+        /* Set to NULL after freeing to prevent double-free in cleanup */
+        parser->map.map = NULL;
         return (error_msg("No map found in file"));
     }
     while (line)
@@ -95,15 +97,35 @@ int parse_map(char *path, t_parse *parser)
     fd = open(path, O_RDONLY);
     if (fd < 0)
         return (error_msg("File not found"));
-    count_map(fd, parser);
+    if (count_map(fd, parser))
+    {
+        close(fd);
+        return (1);
+    }
     close(fd);
 
     fd = open(path, O_RDONLY);
     if (fd < 0)
         return (error_msg("File not found"));
-    store_map(fd, parser);
+    if (store_map(fd, parser))
+    {
+        close(fd);
+        return (1);
+    }
     close(fd);
     if (validate_map(parser->map.map))
+    {
+        /* Free map array on validation failure without printing duplicate errors
+         * Validation functions now only report errors, cleanup happens here */
+        int i = 0;
+        if (parser->map.map)
+        {
+            while (parser->map.map[i])
+                free(parser->map.map[i++]);
+            free(parser->map.map);
+            parser->map.map = NULL;
+        }
         return (1);
+    }
     return (0);
 }

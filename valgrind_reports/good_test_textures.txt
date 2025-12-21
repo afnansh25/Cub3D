@@ -1,0 +1,33 @@
+==79301== Memcheck, a memory error detector
+==79301== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==79301== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==79301== Command: ./cub3D map_test/good/test_textures.cub
+==79301== 
+Error
+mlx_init failed
+==79301== 
+==79301== FILE DESCRIPTORS: 8 open (3 std) at exit.
+==79301== Open file descriptor 25: /dev/pts/ptmx
+==79301==    <inherited from parent>
+==79301== 
+==79301== Open file descriptor 24: /home/codespace/.vscode-remote/data/logs/20251221T192921/ptyhost.log
+==79301==    <inherited from parent>
+==79301== 
+==79301== Open file descriptor 23: /home/codespace/.vscode-remote/data/logs/20251221T192921/remoteTelemetry.log
+==79301==    <inherited from parent>
+==79301== 
+==79301== Open file descriptor 22: /home/codespace/.vscode-remote/data/logs/20251221T192921/remoteagent.log
+==79301==    <inherited from parent>
+==79301== 
+==79301== Open file descriptor 6: /dev/null
+==79301==    <inherited from parent>
+==79301== 
+==79301== 
+==79301== HEAP SUMMARY:
+==79301==     in use at exit: 0 bytes in 0 blocks
+==79301==   total heap usage: 199 allocs, 199 frees, 9,601 bytes allocated
+==79301== 
+==79301== All heap blocks were freed -- no leaks are possible
+==79301== 
+==79301== For lists of detected and suppressed errors, rerun with: -s
+==79301== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

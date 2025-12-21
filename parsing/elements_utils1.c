@@ -55,6 +55,9 @@ int parse_rgb_number(char *s, int *i, int *value)
     return (0);
 }
 
+/* Modified to accept spaces/tabs around RGB values and commas
+ * Examples: "164 , 169 , 20" or "17,    38,     64" are now valid
+ * This handles variations in formatting found in test maps */
 int parse_color(char *value, int *out_color)
 {
     int i;
@@ -63,21 +66,29 @@ int parse_color(char *value, int *out_color)
     int b;
 
     i = 0;
-    while (value[i] == ' ')
+    while (value[i] == ' ' || value[i] == '\t')
         i++;
     if (value[i] == '\0')
         return (error_msg("Empty color value"));
     if (parse_rgb_number(value, &i, &r))
         return (1);
+    while (value[i] == ' ' || value[i] == '\t')
+        i++;
     if (value[i++] != ',')
         return (error_msg("Invalid color format"));
+    while (value[i] == ' ' || value[i] == '\t')
+        i++;
     if (parse_rgb_number(value, &i, &g))
         return (1);
+    while (value[i] == ' ' || value[i] == '\t')
+        i++;
     if (value[i++] != ',')
         return (error_msg("Invalid color format"));
+    while (value[i] == ' ' || value[i] == '\t')
+        i++;
     if (parse_rgb_number(value, &i, &b))
         return (1);
-    while (value[i] == ' ')
+    while (value[i] == ' ' || value[i] == '\t')
         i++;
     if (value[i] != '\0' && value[i] != '\n')
         return (error_msg("Invalid color format"));
