@@ -6,7 +6,7 @@
 /*   By: maabdulr <maabdulr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 19:44:37 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/17 14:36:12 by maabdulr         ###   ########.fr       */
+/*   Updated: 2025/12/21 19:14:52 by maabdulr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,23 +65,18 @@ int parse_color(char *value, int *out_color)
     i = 0;
     while (value[i] == ' ')
         i++;
-
     if (value[i] == '\0')
         return (error_msg("Empty color value"));
-
     if (parse_rgb_number(value, &i, &r))
         return (1);
     if (value[i++] != ',')
         return (error_msg("Invalid color format"));
-
     if (parse_rgb_number(value, &i, &g))
         return (1);
     if (value[i++] != ',')
         return (error_msg("Invalid color format"));
-
     if (parse_rgb_number(value, &i, &b))
         return (1);
-
     while (value[i] == ' ')
         i++;
     if (value[i] != '\0' && value[i] != '\n')

@@ -6,7 +6,7 @@
 /*   By: maabdulr <maabdulr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 19:33:26 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/17 18:27:52 by maabdulr         ###   ########.fr       */
+/*   Updated: 2025/12/21 19:15:56 by maabdulr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,34 +40,24 @@ int parse_texture(char *value)
     i = 0;
     while (value[i] == ' ')
         i++;
-
     if (value[i] == '\0')
         return (error_msg("Empty texture path"));
-
     start = i;
-
     while (value[i] && value[i] != ' ' && value[i] != '\n')
         i++;
-
     end = i;
-
     if (end - start < 5 || ft_strncmp(value + end - 4, ".xpm", 4) != 0)
         return (error_msg("Texture must be a .xpm file"));
-
     while (value[i] == ' ')
         i++;
-
     if (value[i] != '\0' && value[i] != '\n')
         return (error_msg("Invalid texture path"));
-
     temp = value[end];
     value[end] = '\0';
     fd = open(value + start, O_RDONLY);
     value[end] = temp;
-    
     if (fd < 0)
         return (error_msg("Cannot open texture file"));
-
     close(fd);
     return (0);
 }
@@ -119,7 +109,6 @@ int process_line(char *line, t_parse *parser)
     i = 0;
     while (line[i] == ' ')
         i++;
-    /* forbid tabs in element definitions */
     j = i;
     while (line[j] && line[j] != '\n')
     {
@@ -130,7 +119,6 @@ int process_line(char *line, t_parse *parser)
     type = get_element_type(line, i);
     if (type == -1)
     {
-        /* If line appears to start an element but is malformed, use one message */
         if (line[i] == 'N' || line[i] == 'S' || line[i] == 'W' ||
             line[i] == 'E' || line[i] == 'F' || line[i] == 'C')
             return (error_msg("Invalid element definition"));

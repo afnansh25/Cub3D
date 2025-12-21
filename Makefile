@@ -60,6 +60,9 @@ SRCS            := main.c helper.c \
 					execution/init_player.c \
 					execution/render.c \
 					execution/controls.c \
+					execution/draw_wall.c \
+					execution/moves.c \
+					execution/raycasting.c \
                    $(GNL_SRCS)
 
 OBJS            := $(SRCS:.c=.o)

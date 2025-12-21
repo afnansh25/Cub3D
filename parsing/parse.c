@@ -6,7 +6,7 @@
 /*   By: maabdulr <maabdulr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 13:02:46 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/17 16:15:53 by maabdulr         ###   ########.fr       */
+/*   Updated: 2025/12/21 19:13:40 by maabdulr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,7 @@ int parse(char *av, t_parse *parser)
         close(fd);
         return (1);
     }
-    close(fd);  // Close after parsing elements
-    
-    // parse_map opens its own file descriptors
+    close(fd);
     if(parse_map(av, parser) == 1)
     {
         return (1);

@@ -6,7 +6,7 @@
 /*   By: maabdulr <maabdulr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 19:27:08 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/17 14:46:09 by maabdulr         ###   ########.fr       */
+/*   Updated: 2025/12/21 16:23:12 by maabdulr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,8 +95,8 @@ void cleanup_game(t_game *game)
         if (game->tex_west.img)
             mlx_destroy_image(game->mlx, game->tex_west.img);
         if (game->window)
-            mlx_destroy_window(game->mlx, game->window);
-        mlx_destroy_display(game->mlx);
+          mlx_destroy_window(game->mlx, game->window);
+        // mlx_destroy_display(game->mlx);
         free(game->mlx);
     }
 
@@ -122,3 +122,17 @@ void cleanup_game(t_game *game)
         free(game->map.map);
     }
 }
+
+
+// void cleanup_game(t_game *game)
+// {
+//     if (!game)
+//         return;
+
+//     if (game->window)
+//         mlx_destroy_window(game->mlx, game->window);
+// #ifdef __linux__
+//     mlx_destroy_display(game->mlx);
+//     free(game->mlx);
+// #endif
+// }

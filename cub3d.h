@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: maabdulr <maabdulr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ashaheen <ashaheen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 11:48:38 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/17 20:08:06 by maabdulr         ###   ########.fr       */
+/*   Updated: 2025/12/21 20:36:06 by ashaheen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,8 @@
     #define KEY_A 0
     #define KEY_S 1
     #define KEY_D 2
-    #define KEY_LEFT 123
-    #define KEY_RIGHT 124
+    #define KEY_LEFT 124
+    #define KEY_RIGHT 123
     #define KEY_ESC 53
 #else
     // Linux key codes
@@ -62,8 +62,8 @@
     #define KEY_ESC 65307
 #endif
 
-#define MOVE_SPEED 0.05
-#define ROT_SPEED 0.03
+#define MOVE_SPEED 0.10
+#define ROT_SPEED 0.15
 
 typedef struct s_el_count
 {
@@ -171,6 +171,8 @@ typedef struct s_ray
 
     int     hit;
     int     side;
+
+    int	    tex_x;
 }   t_ray;
 
 
@@ -230,6 +232,24 @@ void init_player(t_parse *parser, t_player *player);
 int render_frame(t_game *game);
 void render_floor_ceiling(t_game *game);
 void render_walls(t_game *game);
+void init_ray(t_game *game, t_ray *ray, int x);
+void	init_ray_steps(t_game *game, t_ray *ray);
+
+//raycasting
+int is_wall(t_game *game, int mx, int my);
+void perform_dda(t_game *game, t_ray *ray);
+void calculate_wall(t_game *game, t_ray *ray);
+double	get_perp_wall_dist(t_game *game, t_ray *ray);
+
+//draw_wall
+void draw_wall_stripe(t_game *game, t_ray *ray, int x);
+
+//moves
+int can_move(t_game *game, float new_x, float new_y);
+void move_forward(t_game *game);
+void move_backward(t_game *game);
+void move_left(t_game *game);
+void move_right(t_game *game);
 
 // controls
 int key_press(int keycode, t_game *game);

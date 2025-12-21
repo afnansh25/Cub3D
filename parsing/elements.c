@@ -6,7 +6,7 @@
 /*   By: maabdulr <maabdulr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 19:31:26 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/17 17:33:33 by maabdulr         ###   ########.fr       */
+/*   Updated: 2025/12/21 19:14:32 by maabdulr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,12 +54,10 @@ int parse_elements(int fd, t_parse *parser)
     int     ret;
 
     init_el(&parser->el);
-
     parser->tex_no = NULL;
     parser->tex_so = NULL;
     parser->tex_we = NULL;
     parser->tex_ea = NULL;
-
     line = get_next_line(fd);
     while (line)
     {
@@ -69,7 +67,6 @@ int parse_elements(int fd, t_parse *parser)
             line = get_next_line(fd);
             continue;
         }
-
         ret = process_line(line, parser);
         if (ret == 1)
         {
@@ -83,11 +80,9 @@ int parse_elements(int fd, t_parse *parser)
                 return (free_textures(parser));
             break;
         }
-
         free(line);
         line = get_next_line(fd);
     }
-    /* If EOF reached without a non-element line, ensure all elements exist */
     if (!all_elements_present(&parser->el))
         return (free_textures(parser));
     return (0);
