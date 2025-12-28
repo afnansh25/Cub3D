@@ -55,7 +55,12 @@ SRCS            := main.c helper.c \
 					parsing/elements_utils.c \
 					parsing/elements_utils1.c \
 					parsing/map.c \
+					parsing/parse_map.c \
 					parsing/validate_map.c \
+					parsing/validate_utils.c \
+					parsing/parse_color.c \
+					parsing/parse_texture.c \
+					parsing/texture_utils.c \
 					execution/init_game.c \
 					execution/init_player.c \
 					execution/render.c \
@@ -63,6 +68,7 @@ SRCS            := main.c helper.c \
 					execution/draw_wall.c \
 					execution/moves.c \
 					execution/raycasting.c \
+					execution/cleanup_game.c \
                    $(GNL_SRCS)
 
 OBJS            := $(SRCS:.c=.o)

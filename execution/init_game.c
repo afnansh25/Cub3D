@@ -3,30 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   init_game.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ashaheen <ashaheen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: maram <maram@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/16 19:43:04 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/21 20:09:15 by ashaheen         ###   ########.fr       */
+/*   Updated: 2025/12/26 16:54:42 by maram            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int load_texture(t_game *game, t_texture *tex, char *path)
+int	load_texture(t_game *game, t_texture *tex, char *path)
 {
-    tex->img = mlx_xpm_file_to_image(game->mlx, path, &tex->width, &tex->height);
-    if (!tex->img)
-    {
-        printf("Error\nFailed to load texture: %s\n", path);
-        return (1);
-    }
-    tex->addr = mlx_get_data_addr(tex->img, &tex->bpp, &tex->line_len, &tex->endian);
-    if (!tex->addr)
-    {
-        mlx_destroy_image(game->mlx, tex->img);
-        return (error_msg("Failed to get texture data"));
-    }
-    return (0);
+	tex->img = mlx_xpm_file_to_image(game->mlx, path,
+			&tex->width, &tex->height);
+	if (!tex->img)
+	{
+		printf("Error\nFailed to load texture: %s\n", path);
+		return (1);
+	}
+	tex->addr = mlx_get_data_addr(tex->img, &tex->bpp,
+			&tex->line_len, &tex->endian);
+	if (!tex->addr)
+	{
+		mlx_destroy_image(game->mlx, tex->img);
+		return (error_msg("Failed to get texture data"));
+	}
+	return (0);
 }
 
 void	destroy_loaded_textures(t_game *game)
@@ -58,39 +60,34 @@ int	load_textures(t_game *game)
 	return (0);
 }
 
-int init_mlx(t_game *game)
+int	init_mlx(t_game *game)
 {
-    game->mlx = mlx_init();
-    if (!game->mlx)
-        return (error_msg("mlx_init failed"));
-
-    game->window = mlx_new_window(
-        game->mlx,
-        WIN_W,
-        WIN_H,
-        "cub3D"
-    );
-    if (!game->window)
-        return (error_msg("mlx_new_window failed"));
-
-    if (load_textures(game))
-        return (1);
-
-    return (0);
-}
- 
-int init_game(t_game *game, t_parse *parser)
-{
-    game->mlx = NULL;
-    game->window = NULL;
-    game->floor_color = parser->floor_color;
-    game->ceiling_color = parser->ceiling_color;
-    game->map = parser->map;
-    game->tex_no_path = parser->tex_no;
-    game->tex_so_path = parser->tex_so;
-    game->tex_ea_path = parser->tex_ea;
-    game->tex_we_path = parser->tex_we;
-    init_player(parser, &game->player);
-    return (0);
+	game->mlx = mlx_init();
+	if (!game->mlx)
+		return (error_msg("mlx_init failed"));
+	game->window = mlx_new_window(
+			game->mlx,
+			WIN_W,
+			WIN_H,
+			"cub3D");
+	if (!game->window)
+		return (error_msg("mlx_new_window failed"));
+	if (load_textures(game))
+		return (1);
+	return (0);
 }
 
+int	init_game(t_game *game, t_parse *parser)
+{
+	game->mlx = NULL;
+	game->window = NULL;
+	game->floor_color = parser->floor_color;
+	game->ceiling_color = parser->ceiling_color;
+	game->map = parser->map;
+	game->tex_no_path = parser->tex_no;
+	game->tex_so_path = parser->tex_so;
+	game->tex_ea_path = parser->tex_ea;
+	game->tex_we_path = parser->tex_we;
+	init_player(parser, &game->player);
+	return (0);
+}

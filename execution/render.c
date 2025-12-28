@@ -3,42 +3,40 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ashaheen <ashaheen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: maram <maram@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/16 20:17:19 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/21 20:34:19 by ashaheen         ###   ########.fr       */
+/*   Updated: 2025/12/26 16:57:58 by maram            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void render_floor_ceiling(t_game *game)
+void	render_floor_ceiling(t_game *game)
 {
-    int x;
-    int y;
-    unsigned int color;
-    char *dst;
+	int				x;
+	int				y;
+	unsigned int	color;
+	char			*dst;
 
-    y = 0;
-    while (y < WIN_H)
-    {
-        x = 0;
-        while (x < WIN_W)
-        {
-            if (y < WIN_H / 2)
-                color = game->ceiling_color;
-            else
-                color = game->floor_color;
-
-            dst = game->img_addr
-                + (y * game->line_len)
-                + (x * (game->bpp / 8));
-
-            *(unsigned int *)dst = color;
-            x++;
-        }
-        y++;
-    }
+	y = 0;
+	while (y < WIN_H)
+	{
+		x = 0;
+		while (x < WIN_W)
+		{
+			if (y < WIN_H / 2)
+				color = game->ceiling_color;
+			else
+				color = game->floor_color;
+			dst = game->img_addr
+				+ (y * game->line_len)
+				+ (x * (game->bpp / 8));
+			*(unsigned int *)dst = color;
+			x++;
+		}
+		y++;
+	}
 }
 
 void	init_ray_steps(t_game *game, t_ray *ray)
@@ -51,7 +49,8 @@ void	init_ray_steps(t_game *game, t_ray *ray)
 	else
 	{
 		ray->step_x = 1;
-		ray->side_dist_x = (ray->map_x + 1.0 - game->player.x) * ray->delta_dist_x;
+		ray->side_dist_x = (ray->map_x + 1.0 - game->player.x)
+			* ray->delta_dist_x;
 	}
 	if (ray->ray_dir_y < 0)
 	{
@@ -61,7 +60,8 @@ void	init_ray_steps(t_game *game, t_ray *ray)
 	else
 	{
 		ray->step_y = 1;
-		ray->side_dist_y = (ray->map_y + 1.0 - game->player.y) * ray->delta_dist_y;
+		ray->side_dist_y = (ray->map_y + 1.0 - game->player.y)
+			* ray->delta_dist_y;
 	}
 	ray->hit = 0;
 	ray->side = 0;
@@ -85,36 +85,35 @@ void	init_ray(t_game *game, t_ray *ray, int x)
 	init_ray_steps(game, ray);
 }
 
-void render_walls(t_game *game)
+void	render_walls(t_game *game)
 {
-    t_ray   ray;
-    int     x;
+	t_ray	ray;
+	int		x;
 
-    x = 0;
-    while (x < WIN_W)
-    {
-        init_ray(game, &ray, x);
-        perform_dda(game, &ray);
-        calculate_wall(game, &ray);
-        draw_wall_stripe(game, &ray, x);
-        x++;
-    }
+	x = 0;
+	while (x < WIN_W)
+	{
+		init_ray(game, &ray, x);
+		perform_dda(game, &ray);
+		calculate_wall(game, &ray);
+		draw_wall_stripe(game, &ray, x);
+		x++;
+	}
 }
 
-int render_frame(t_game *game)
+int	render_frame(t_game *game)
 {
-    game->img = mlx_new_image(game->mlx, WIN_W, WIN_H);
-    game->img_addr = mlx_get_data_addr(
-        game->img,
-        &game->bpp,
-        &game->line_len,
-        &game->endian
-    );
-    if (!game->img || !game->img_addr)
-        return (1);
-    render_floor_ceiling(game);
-    render_walls(game);
-    mlx_put_image_to_window(game->mlx, game->window, game->img, 0, 0);
-    mlx_destroy_image(game->mlx, game->img);
-    return (0);
+	game->img = mlx_new_image(game->mlx, WIN_W, WIN_H);
+	game->img_addr = mlx_get_data_addr(
+			game->img,
+			&game->bpp,
+			&game->line_len,
+			&game->endian);
+	if (!game->img || !game->img_addr)
+		return (1);
+	render_floor_ceiling(game);
+	render_walls(game);
+	mlx_put_image_to_window(game->mlx, game->window, game->img, 0, 0);
+	mlx_destroy_image(game->mlx, game->img);
+	return (0);
 }

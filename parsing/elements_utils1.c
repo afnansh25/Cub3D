@@ -3,95 +3,62 @@
 /*                                                        :::      ::::::::   */
 /*   elements_utils1.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: maabdulr <maabdulr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: maram <maram@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/15 19:44:37 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/21 19:14:52 by maabdulr         ###   ########.fr       */
+/*   Updated: 2025/12/26 16:48:02 by maram            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-char *extract_texture_path(char *value)
+void	init_el(t_el_count *el)
 {
-    int i;
-    int start;
-    int end;
-    char *path;
-
-    i = 0;
-    while (value[i] == ' ')
-        i++;
-    start = i;
-    while (value[i] && value[i] != ' ' && value[i] != '\n')
-        i++;
-    end = i;
-    path = malloc(sizeof(char) * (end - start + 1));
-    if (!path)
-        return (NULL);
-    i = 0;
-    while (start < end)
-        path[i++] = value[start++];
-    path[i] = '\0';
-    return (path);
+	el->no = -1;
+	el->so = -1;
+	el->we = -1;
+	el->ea = -1;
+	el->f = -1;
+	el->c = -1;
 }
 
-int parse_rgb_number(char *s, int *i, int *value)
+static int	check_element(int value, char *msg)
 {
-    int num;
-
-    num = 0;
-    if (!ft_isdigit(s[*i]))
-        return (error_msg("Invalid color format"));
-
-    while (ft_isdigit(s[*i]))
-    {
-        num = num * 10 + (s[*i] - '0');
-        (*i)++;
-    }
-    if (num < 0 || num > 255)
-        return (error_msg("Color value out of range"));
-    *value = num;
-    return (0);
+	if (value == -1)
+	{
+		error_msg(msg);
+		return (0);
+	}
+	return (1);
 }
 
-/* Modified to accept spaces/tabs around RGB values and commas
- * Examples: "164 , 169 , 20" or "17,    38,     64" are now valid
- * This handles variations in formatting found in test maps */
-int parse_color(char *value, int *out_color)
+int	all_elements_present(t_el_count *el)
 {
-    int i;
-    int r;
-    int g;
-    int b;
+	if (!check_element(el->no, "Missing NO texture"))
+		return (0);
+	if (!check_element(el->so, "Missing SO texture"))
+		return (0);
+	if (!check_element(el->we, "Missing WE texture"))
+		return (0);
+	if (!check_element(el->ea, "Missing EA texture"))
+		return (0);
+	if (!check_element(el->f, "Missing F (floor) color"))
+		return (0);
+	if (!check_element(el->c, "Missing C (ceiling) color"))
+		return (0);
+	return (1);
+}
 
-    i = 0;
-    while (value[i] == ' ' || value[i] == '\t')
-        i++;
-    if (value[i] == '\0')
-        return (error_msg("Empty color value"));
-    if (parse_rgb_number(value, &i, &r))
-        return (1);
-    while (value[i] == ' ' || value[i] == '\t')
-        i++;
-    if (value[i++] != ',')
-        return (error_msg("Invalid color format"));
-    while (value[i] == ' ' || value[i] == '\t')
-        i++;
-    if (parse_rgb_number(value, &i, &g))
-        return (1);
-    while (value[i] == ' ' || value[i] == '\t')
-        i++;
-    if (value[i++] != ',')
-        return (error_msg("Invalid color format"));
-    while (value[i] == ' ' || value[i] == '\t')
-        i++;
-    if (parse_rgb_number(value, &i, &b))
-        return (1);
-    while (value[i] == ' ' || value[i] == '\t')
-        i++;
-    if (value[i] != '\0' && value[i] != '\n')
-        return (error_msg("Invalid color format"));
-    *out_color = (r << 16) | (g << 8) | b;
-    return (0);
+int	is_empty_line(char *line)
+{
+	int	i;
+
+	i = 0;
+	while (line[i])
+	{
+		if (line[i] != ' ' && line[i] != '\n' && line[i] != '\t')
+			return (0);
+		i++;
+	}
+	return (1);
 }

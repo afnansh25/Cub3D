@@ -3,43 +3,43 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ashaheen <ashaheen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: maram <maram@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/21 19:19:19 by maabdulr          #+#    #+#             */
-/*   Updated: 2025/12/21 20:34:12 by ashaheen         ###   ########.fr       */
+/*   Updated: 2025/12/26 16:59:26 by maram            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int is_wall(t_game *game, int mx, int my)
+int	is_wall(t_game *game, int mx, int my)
 {
-    if (my < 0 || my >= game->map.h)
-        return (1);
-    if (mx < 0 || mx >= (int)line_len(game->map.map[my]))
-        return (1);
-    return (game->map.map[my][mx] == '1');
+	if (my < 0 || my >= game->map.h)
+		return (1);
+	if (mx < 0 || mx >= (int)line_len(game->map.map[my]))
+		return (1);
+	return (game->map.map[my][mx] == '1');
 }
 
-void perform_dda(t_game *game, t_ray *ray)
-{
-    while (ray->hit == 0)
-    {
-        if (ray->side_dist_x < ray->side_dist_y)
-        {
-            ray->side_dist_x += ray->delta_dist_x;
-            ray->map_x += ray->step_x;
-            ray->side = 0;
-        }
-        else
-        {
-            ray->side_dist_y += ray->delta_dist_y;
-            ray->map_y += ray->step_y;
-            ray->side = 1;
-        }
-        if (is_wall(game, ray->map_x, ray->map_y))
-            ray->hit = 1;
-    }
+void	perform_dda(t_game *game, t_ray *ray)
+	{
+	while (ray->hit == 0)
+	{
+		if (ray->side_dist_x < ray->side_dist_y)
+		{
+			ray->side_dist_x += ray->delta_dist_x;
+			ray->map_x += ray->step_x;
+			ray->side = 0;
+		}
+		else
+		{
+			ray->side_dist_y += ray->delta_dist_y;
+			ray->map_y += ray->step_y;
+			ray->side = 1;
+		}
+		if (is_wall(game, ray->map_x, ray->map_y))
+			ray->hit = 1;
+	}
 }
 
 double	get_perp_wall_dist(t_game *game, t_ray *ray)
@@ -85,4 +85,3 @@ void	calculate_wall(t_game *game, t_ray *ray)
 	ray->draw_end = draw_end;
 	ray->line_height = line_height;
 }
-
