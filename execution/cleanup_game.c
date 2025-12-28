@@ -12,7 +12,7 @@
 
 #include "cub3d.h"
 
-static void	destroy_textures(t_game *game)
+void	destroy_textures(t_game *game)
 {
 	if (game->tex_north.img)
 		mlx_destroy_image(game->mlx, game->tex_north.img);
@@ -41,18 +41,10 @@ static void	free_texture_paths(t_game *game)
 	free(game->tex_so_path);
 	free(game->tex_ea_path);
 	free(game->tex_we_path);
-}
-
-static void	free_map_array(char **map)
-{
-	int	i;
-
-	if (!map)
-		return ;
-	i = 0;
-	while (map[i])
-		free(map[i++]);
-	free(map);
+	game->tex_no_path = NULL;
+	game->tex_so_path = NULL;
+	game->tex_ea_path = NULL;
+	game->tex_we_path = NULL;
 }
 
 void	cleanup_game(t_game *game)
@@ -61,5 +53,5 @@ void	cleanup_game(t_game *game)
 		return ;
 	cleanup_mlx(game);
 	free_texture_paths(game);
-	free_map_array(game->map.map);
+	free_map(game->map.map);
 }

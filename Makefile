@@ -51,16 +51,15 @@ LIBFT           := $(LIBFT_DIR)/libft.a
 # ======================
 SRCS            := main.c helper.c \
 					parsing/parse.c \
-					parsing/elements.c \
-					parsing/elements_utils.c \
-					parsing/elements_utils1.c \
-					parsing/map.c \
-					parsing/parse_map.c \
-					parsing/validate_map.c \
-					parsing/validate_utils.c \
-					parsing/parse_color.c \
-					parsing/parse_texture.c \
-					parsing/texture_utils.c \
+					parsing/elements_parse.c \
+					parsing/elements_validate.c \
+					parsing/color_parse.c \
+					parsing/line_parse.c \
+					parsing/texture_parse.c \
+					parsing/map_check.c \
+					parsing/map_load.c \
+					parsing/map_parse.c \
+					parsing/map_validate.c \
 					execution/init_game.c \
 					execution/init_player.c \
 					execution/render.c \

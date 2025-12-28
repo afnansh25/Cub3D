@@ -35,10 +35,47 @@ int	check_args(int ac, char **av)
 	return (0);
 }
 
+static int	read_file_size(int fd, int *total_bytes)
+{
+	int		bytes_read;
+	char	buffer[4096];
+
+	*total_bytes = 0;
+	bytes_read = read(fd, buffer, sizeof(buffer));
+	while (bytes_read > 0)
+	{
+		*total_bytes += bytes_read;
+		if (*total_bytes > MAX_BYTES)
+			return (error_msg("File too large (max 100KB)"));
+		bytes_read = read(fd, buffer, sizeof(buffer));
+	}
+	if (bytes_read < 0)
+		return (error_msg("Error reading file"));
+	return (0);
+}
+
+int	check_file(char *file)
+{
+	int		fd;
+	int		total_bytes;
+
+	fd = open(file, O_RDONLY | O_NOFOLLOW);
+	if (fd == -1)
+		return (error_msg("Cannot open file"));
+	if (read_file_size(fd, &total_bytes))
+		return (close(fd), 1);
+	close(fd);
+	if (total_bytes == 0)
+		return (error_msg("Empty file"));
+	return (0);
+}
+
 int	parse(char *av, t_parse *parser)
 {
 	int	fd;
 
+	if (check_file(av))
+		return (1);
 	fd = open(av, O_RDONLY);
 	if (fd < 0)
 		return (error_msg("File not found"));

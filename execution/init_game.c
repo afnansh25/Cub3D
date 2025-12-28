@@ -31,18 +31,6 @@ int	load_texture(t_game *game, t_texture *tex, char *path)
 	return (0);
 }
 
-void	destroy_loaded_textures(t_game *game)
-{
-	if (game->tex_north.img)
-		mlx_destroy_image(game->mlx, game->tex_north.img);
-	if (game->tex_south.img)
-		mlx_destroy_image(game->mlx, game->tex_south.img);
-	if (game->tex_east.img)
-		mlx_destroy_image(game->mlx, game->tex_east.img);
-	if (game->tex_west.img)
-		mlx_destroy_image(game->mlx, game->tex_west.img);
-}
-
 int	load_textures(t_game *game)
 {
 	game->tex_north.img = NULL;
@@ -52,11 +40,20 @@ int	load_textures(t_game *game)
 	if (load_texture(game, &game->tex_north, game->tex_no_path))
 		return (1);
 	if (load_texture(game, &game->tex_south, game->tex_so_path))
-		return (destroy_loaded_textures(game), 1);
+	{
+		destroy_textures(game);
+		return (1);
+	}
 	if (load_texture(game, &game->tex_east, game->tex_ea_path))
-		return (destroy_loaded_textures(game), 1);
+	{
+		destroy_textures(game);
+		return (1);
+	}
 	if (load_texture(game, &game->tex_west, game->tex_we_path))
-		return (destroy_loaded_textures(game), 1);
+	{
+		destroy_textures(game);
+		return (1);
+	}
 	return (0);
 }
 

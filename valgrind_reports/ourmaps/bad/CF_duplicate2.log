@@ -1,0 +1,51 @@
+==150359== Memcheck, a memory error detector
+==150359== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==150359== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==150359== Command: ./cub3D ourmaps/bad/CF_duplicate2.cub
+==150359== 
+Error
+Duplicate F
+==150359== 
+==150359== FILE DESCRIPTORS: 12 open (3 std) at exit.
+==150359== Open file descriptor 29: /dev/pts/ptmx
+==150359==    <inherited from parent>
+==150359== 
+==150359== Open file descriptor 28: /dev/pts/ptmx
+==150359==    <inherited from parent>
+==150359== 
+==150359== Open file descriptor 27: /dev/pts/ptmx
+==150359==    <inherited from parent>
+==150359== 
+==150359== Open file descriptor 26: /dev/pts/ptmx
+==150359==    <inherited from parent>
+==150359== 
+==150359== Open file descriptor 25: /dev/pts/ptmx
+==150359==    <inherited from parent>
+==150359== 
+==150359== Open file descriptor 24: /home/codespace/.vscode-remote/data/logs/20251228T101254/ptyhost.log
+==150359==    <inherited from parent>
+==150359== 
+==150359== Open file descriptor 23: /home/codespace/.vscode-remote/data/logs/20251228T101254/remoteTelemetry.log
+==150359==    <inherited from parent>
+==150359== 
+==150359== Open file descriptor 22: /home/codespace/.vscode-remote/data/logs/20251228T101254/remoteagent.log
+==150359==    <inherited from parent>
+==150359== 
+==150359== Open file descriptor 6: /dev/null
+==150359==    <inherited from parent>
+==150359== 
+==150359== 
+==150359== HEAP SUMMARY:
+==150359==     in use at exit: 0 bytes in 0 blocks
+==150359==   total heap usage: 124 allocs, 124 frees, 7,883 bytes allocated
+==150359== 
+==150359== All heap blocks were freed -- no leaks are possible
+==150359== 
+==150359== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+==LEAK SUMMARY==
+   definitely lost: 0 bytes in 0 blocks
+   indirectly lost: 0 bytes in 0 blocks
+     possibly lost: 0 bytes in 0 blocks
+   still reachable: 0 bytes in 0 blocks
+        suppressed: 0 bytes in 0 blocks

@@ -33,6 +33,7 @@
 
 # define WIN_W 1024
 # define WIN_H 768
+# define MAX_BYTES 102400
 
 # define EL_NO 0
 # define EL_SO 1
@@ -162,63 +163,64 @@ typedef struct s_ray
 	int			tex_x;
 }				t_ray;
 
-// heper
+//heper
 int				error_msg(char *msg);
 int				free_textures(t_parse *parser);
-int				free_map(char **to_free, char *msg);
+void			free_map(char **array);
 void			cleanup_parser(t_parse *parser);
-void			cleanup_game(t_game *game);
 
-//Parser
+//cleanup_game
+void			cleanup_game(t_game *game);
+void			destroy_textures(t_game *game);
+
+//Parse
 int				check_args(int ac, char **av);
+int				check_file(char *file);
 int				parse(char *av, t_parse *parser);
 
-//elements
+//elements_parse
 int				parse_elements(int fd, t_parse *parser);
+int				check_element(int value, char *msg);
 
-// elements_utils
+//elements_validate
 int				process_element(int type, t_el_count *el);
 int				get_element_type(char *line, int i);
+int				all_elements_present(t_el_count *el);
 char			*extract_texture_path(char *value);
 
-// elements_utils1
-void			init_el(t_el_count *el);
-int				all_elements_present(t_el_count *el);
-int				is_empty_line(char *line);
+//line_parse
+int				process_line(char *line, t_parse *parser);
 
-//parse_map
+//color_parse
+int				parse_color(char *value, int *out_color);
+
+//texture_parse
+int				skip_spaces(char *value, int *i);
+int				parse_texture(char *value);
+
+//map_parse
 int				parse_map(char *path, t_parse *parser);
 
-// map
+//map_load
 int				line_len(char *line);
 int				count_map(int fd, t_parse *parser);
 int				store_map(int fd, t_parse *parser);
 
-//validate_map
+//map_check
 int				check_allowed_chars(char **map);
 int				is_player(char c);
 int				check_player(char **map);
 int				is_invalid_neighbor(char **map, int row, int col);
 
-//validate_utils
+//map_validate
 int				validate_map(char **map);
 
-//parse_color
-int				parse_color(char *value, int *out_color);
-
-// parse_texture
-int				process_line(char *line, t_parse *parser);
-
-//texture_utils
-int				skip_spaces(char *value, int *i);
-int				parse_texture(char *value);
-
-// init_game
+//init_game
 int				init_game(t_game *game, t_parse *parser);
 int				init_mlx(t_game *game);
 int				load_textures(t_game *game);
 
-// init_player
+//init_player
 void			init_player(t_parse *parser, t_player *player);
 
 //render
